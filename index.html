@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Development — Agency Partner Pricing</title>
+<meta name="description" content="Transparent agency partner pricing for website development — landing pages, business sites, CMS, database websites, web apps, e-commerce and custom SaaS.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+
+<style>
+/* ============ TOKENS — light field-guide theme ============ */
+:root{
+  --bg:#F4F1E6; --card:#FFFDF4; --card-2:#F6F1E1;
+  --ink:#20242B; --ink-2:#5D6470;
+  --line:#D9D1BC; --line-strong:#B8AE93;
+  --grid:rgba(70,102,150,.10); --grid-soft:rgba(70,102,150,.055);
+  --orange:#C6501A; --orange-hi:#EE6C22; --orange-dark:#FF8A3D;
+  --green:#2E7D4F;
+  --dark:#151A22; --dark-2:#1C2431; --dark-line:#313B4A; --chalk:#E8E4D8; --chalk-2:#98A1AD;
+  --shadow:0 16px 30px -22px rgba(32,36,43,.55);
+  --font-body:"Space Grotesk",system-ui,sans-serif;
+  --font-disp:"Newsreader",Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  font-variant-numeric:tabular-nums;
+}
+/* graph paper */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-soft) 1px, transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+}
+/* grain */
+body::after{
+  content:""; position:fixed; inset:0; z-index:2000; pointer-events:none; opacity:.035;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+svg{display:block}
+::selection{background:rgba(238,108,34,.30)}
+:focus-visible{outline:2px dashed var(--orange); outline-offset:3px; border-radius:2px}
+.wrap{max-width:1200px; margin:0 auto; padding:0 clamp(16px,4vw,32px); position:relative; z-index:1}
+.it{font-family:var(--font-disp); font-style:italic}
+
+/* ============ HEADER ============ */
+.head{border-bottom:1px solid var(--line)}
+.head-in{display:flex; align-items:center; justify-content:space-between; gap:10px 18px; padding:13px 0; flex-wrap:wrap}
+.brand{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.brand b{font-family:var(--font-disp); font-weight:600; font-size:20px; letter-spacing:.01em}
+.brand b .int{color:var(--orange); font-style:italic; margin-right:2px}
+.brand small{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-2); font-weight:600}
+.nav{display:flex; align-items:center; gap:4px; flex-wrap:wrap}
+.nav a{font-size:12.5px; letter-spacing:.06em; color:var(--ink); text-decoration:none; padding:10px 9px; border-radius:6px}
+.nav a::before{content:"[ "; color:var(--ink-2)}
+.nav a::after{content:" ]"; color:var(--ink-2)}
+.nav a:hover{color:var(--orange)}
+.nav a:hover::before,.nav a:hover::after{color:var(--orange)}
+.nav a.mini{border:1px solid var(--orange); color:var(--orange); font-weight:700; margin-left:8px; border-radius:6px}
+.nav a.mini::before,.nav a.mini::after{content:""}
+.nav a.mini:hover{background:var(--orange); color:#FFF8EC}
+
+/* ============ HERO ============ */
+.hero{padding:clamp(34px,5.5vw,60px) 0 clamp(22px,4vw,36px)}
+.hero-grid{display:grid; gap:36px; align-items:start}
+@media(min-width:920px){.hero-grid{grid-template-columns:1.15fr .85fr; gap:48px}}
+.eyebrow{display:inline-flex; align-items:center; gap:10px; margin:0; font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--orange); font-weight:700}
+.eyebrow::before{content:""; width:34px; height:1px; background:var(--orange)}
+h1{font-family:var(--font-disp); font-weight:550; letter-spacing:-.01em; line-height:1.06; font-size:clamp(36px,5.6vw,60px); margin:12px 0 0; max-width:15ch}
+.u{border-bottom:2px solid var(--orange-hi); padding-bottom:2px; font-style:italic}
+.hero-sub{max-width:52ch; color:var(--ink-2); font-size:clamp(15px,1.8vw,17px); margin:16px 0 0}
+.hero-fine{margin:20px 0 0; font-size:13px; color:var(--ink-2)}
+.hero-fine b{color:var(--orange); font-weight:700}
+
+/* rate card plate (top right) */
+.rc-caption{font-family:var(--font-disp); font-style:italic; color:var(--orange); font-size:17px; margin:0 0 8px 4px; transform:rotate(-1.2deg)}
+.ratecard{background:var(--card); border:1px solid var(--line-strong); border-radius:10px; box-shadow:var(--shadow); position:relative}
+.ratecard::before{content:""; position:absolute; top:-1px; left:20px; width:30px; height:3px; background:var(--orange-hi)}
+.rc-head{display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:14px 18px 12px; border-bottom:1px solid var(--line)}
+.rc-title{font-size:12px; letter-spacing:.28em; text-transform:uppercase; font-weight:700}
+.rc-ed{font-family:var(--font-disp); font-style:italic; font-size:13px; color:var(--ink-2)}
+.rc-row{
+  display:grid; grid-template-columns:30px 1fr auto; gap:10px; align-items:center;
+  width:100%; text-align:left; padding:11px 18px; min-height:46px;
+  border:0; border-bottom:1px dashed var(--line); background:transparent;
+  font:inherit; color:inherit; cursor:pointer; transition:background .14s ease;
+}
+.rc-row:hover{background:var(--card-2)}
+.rc-row.on{background:#FBEEDD; box-shadow:inset 3px 0 0 var(--orange-hi)}
+.rc-no{font-size:11px; letter-spacing:.08em; color:var(--orange); font-weight:700}
+.rc-name{font-size:13.5px; font-weight:600}
+.rc-price{font-family:var(--font-disp); font-weight:600; font-size:15.5px; white-space:nowrap}
+.rc-foot{display:flex; justify-content:space-between; gap:10px; padding:10px 18px; font-size:11px; color:var(--ink-2)}
+
+/* ============ SECTION HEADS ============ */
+.sec{padding:clamp(38px,5.5vw,66px) 0}
+.sec-head{max-width:680px; margin-bottom:clamp(20px,3vw,32px)}
+.sec-no{font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--orange); font-weight:700; display:block}
+.sec-head h2{font-family:var(--font-disp); font-weight:600; font-size:clamp(27px,3.6vw,40px); line-height:1.1; margin:6px 0 8px}
+.sec-sub{color:var(--ink-2); font-size:15px; margin:0}
+.sep{display:flex; align-items:center; gap:14px; width:min(320px,70%); margin:0 auto; color:var(--ink-2)}
+.sep::before,.sep::after{content:""; flex:1; height:1px; background:var(--line-strong)}
+.sep span{font-family:var(--font-disp); font-style:italic; font-size:15px}
+
+/* ============ TAB RAIL + PANEL ============ */
+.rail-stick{position:sticky; top:0; z-index:30; background:var(--bg); transition:box-shadow .2s ease}
+.rail-stick.stuck{box-shadow:0 12px 20px -16px rgba(32,36,43,.45)}
+.swipe-hint{display:none; font-family:var(--font-disp); font-style:italic; font-size:15px; color:var(--ink-2); margin:0 2px 2px}
+@media(max-width:719px){.swipe-hint{display:block}}
+.rail{display:flex; gap:8px; overflow-x:auto; padding:14px 4px 2px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.tab{
+  appearance:none; font-family:inherit; cursor:pointer; flex:0 0 auto; position:relative;
+  display:flex; flex-direction:column; justify-content:center; gap:1px;
+  min-height:58px; padding:8px 16px 10px;
+  background:#ECE6D2; border:1px solid var(--line-strong); border-radius:8px 8px 0 0;
+  transition:background .15s ease;
+}
+.tab .t-name{font-size:13.5px; font-weight:700; color:var(--ink); white-space:nowrap}
+.tab .t-price{font-family:var(--font-disp); font-size:13px; font-weight:600; color:var(--orange); white-space:nowrap}
+.tab:hover{background:#E4DCC4}
+.tab[aria-selected="true"]{background:var(--card); border-bottom-color:var(--card)}
+.tab[aria-selected="true"]::before{content:""; position:absolute; top:-1px; left:9px; right:9px; height:2px; background:var(--orange-hi)}
+.tab[aria-selected="true"]::after{content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px; background:var(--card)}
+
+.panel{
+  background:var(--card); border:1px solid var(--line-strong); border-radius:0 10px 10px 10px;
+  padding:clamp(20px,3.5vw,42px); min-height:420px; scroll-margin-top:92px;
+  transition:opacity .14s ease, transform .14s ease, background .2s ease;
+}
+.panel.switching{opacity:0; transform:translateY(6px)}
+.p-grid{display:grid; gap:30px}
+@media(min-width:900px){.p-grid{grid-template-columns:5fr 7fr; gap:38px}
+  .p-left{border-right:1px dashed var(--line-strong); padding-right:38px}}
+.p-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+.p-num,.p-index{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-2); font-weight:700; white-space:nowrap}
+.p-num{color:var(--orange)}
+.p-stamprow{margin-top:10px}
+.stamp{
+  display:inline-block; font-size:10px; font-weight:700; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--orange); border:1px solid currentColor; padding:5px 10px 4px; transform:rotate(-2deg); border-radius:4px;
+}
+.p-name{font-family:var(--font-disp); font-weight:600; font-size:clamp(27px,3.4vw,38px); line-height:1.08; margin:8px 0 6px}
+.p-price{font-family:var(--font-disp); font-weight:600; color:var(--orange); font-size:clamp(22px,2.6vw,29px); display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:0}
+.p-price small{font-family:var(--font-body); font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-2); font-weight:700}
+.panel[data-kind="saas"] .p-price{font-size:clamp(30px,4vw,44px)}
+.p-tagline{font-family:var(--font-disp); font-style:italic; font-size:19px; margin:4px 0 0}
+.p-blurb{color:var(--ink-2); font-size:14.5px; margin:10px 0 0; max-width:48ch}
+.p-label{display:flex; align-items:center; gap:12px; font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--ink-2); margin:26px 0 12px}
+.p-label::before{content:""; width:26px; height:1px; background:var(--orange-hi)}
+.p-label::after{content:""; flex:1; height:1px; background:var(--line-strong)}
+.chips{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0}
+.chips li{background:var(--card-2); border:1px solid var(--line); padding:6px 12px; font-size:12.5px; border-radius:5px}
+.callout{position:relative; margin-top:20px; padding:15px 16px 12px; background:var(--card-2); border:1px solid var(--line-strong); border-radius:6px}
+.co-label{position:absolute; top:-9px; left:12px; background:var(--card); padding:1px 8px; font-size:10px; letter-spacing:.22em; text-transform:uppercase; font-weight:700; color:var(--orange)}
+.callout p{margin:4px 0 2px; font-size:13.5px}
+.ledger{display:flex; align-items:baseline; gap:10px; font-size:14px; padding:4px 0}
+.leader{flex:1; border-bottom:1px dotted var(--line-strong); transform:translateY(-3px)}
+.ledger b{font-family:var(--font-disp); color:var(--orange); font-weight:600; white-space:nowrap}
+.scribble{display:inline-block; font-family:var(--font-disp); font-style:italic; font-size:17px; color:var(--orange); text-decoration:none; margin-top:16px}
+.scribble:hover{text-decoration:underline}
+.p-side-title{font-size:11px; letter-spacing:.26em; text-transform:uppercase; font-weight:700; margin:2px 0 0}
+.rule-or{width:56px; height:2px; background:var(--orange-hi); margin:8px 0 12px}
+.feat{list-style:none; margin:0; padding:0; display:grid; gap:0 24px; grid-template-columns:1fr}
+@media(min-width:640px){.feat{grid-template-columns:1fr 1fr}}
+.feat li{display:flex; gap:9px; align-items:flex-start; font-size:13.5px; padding:7px 0; border-bottom:1px dotted var(--line)}
+.tick{flex:0 0 13px; width:13px; height:13px; color:var(--green); margin-top:3px}
+.feat .n{display:block; font-size:12px; color:var(--ink-2)}
+
+/* dark plate — SaaS detail */
+.panel[data-kind="saas"]{background:var(--dark); border-color:var(--dark); color:var(--chalk)}
+.panel[data-kind="saas"] .p-blurb,.panel[data-kind="saas"] .p-index,.panel[data-kind="saas"] .p-price small{color:var(--chalk-2)}
+.panel[data-kind="saas"] .p-label{color:var(--chalk-2)}
+.panel[data-kind="saas"] .p-label::after{background:var(--dark-line)}
+.panel[data-kind="saas"] .p-left{border-right-color:var(--dark-line)}
+.panel[data-kind="saas"] .chips li{background:var(--dark-2); border-color:var(--dark-line); color:var(--chalk)}
+.panel[data-kind="saas"] .callout{background:#10151D; border-color:var(--dark-line)}
+.panel[data-kind="saas"] .co-label{background:var(--dark); color:var(--orange-dark)}
+.panel[data-kind="saas"] .p-price,.panel[data-kind="saas"] .stamp,.panel[data-kind="saas"] .p-num,.panel[data-kind="saas"] .ledger b{color:var(--orange-dark)}
+.panel[data-kind="saas"] .feat li{border-bottom-color:var(--dark-line)}
+.panel[data-kind="saas"] .leader{border-bottom-color:var(--dark-line)}
+
+/* ============ ADD-ONS ============ */
+.add-grid{display:grid; gap:15px; grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
+.add-card{position:relative; background:var(--card); border:1px solid var(--line-strong); border-radius:8px; padding:18px 18px 16px}
+.add-card h3{font-family:var(--font-disp); font-weight:600; font-size:19px; margin:0 0 2px}
+.add-price{font-family:var(--font-disp); font-weight:600; font-size:24px; color:var(--orange)}
+.add-desc{font-size:13px; color:var(--ink-2); margin:7px 0 0}
+.add-mark{position:absolute; top:12px; right:14px; font-family:var(--font-disp); font-style:italic; font-size:16px; color:var(--ink-2)}
+.add-card .ledger{font-size:13.5px}
+
+/* ============ ALWAYS INCLUDED STRIP ============ */
+.strip{margin-top:28px; border:1px dashed var(--line-strong); border-radius:8px; background:#F1ECDB; padding:18px 22px}
+.strip h3{margin:0; font-size:11px; letter-spacing:.26em; text-transform:uppercase; font-weight:700}
+.strip-list{display:flex; flex-wrap:wrap; gap:12px 28px; list-style:none; padding:0; margin:14px 0 4px}
+.strip-list li{display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600}
+.strip-list small{font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; color:var(--green); background:var(--card); border:1px solid var(--line); padding:3px 7px 2px; border-radius:4px}
+
+/* ============ INFO CARDS ============ */
+.two-grid{display:grid; gap:15px; grid-template-columns:1fr}
+@media(min-width:820px){.two-grid{grid-template-columns:1fr 1fr}}
+.info-card{background:var(--card); border:1px solid var(--line-strong); border-radius:10px; padding:22px}
+.info-card h3{font-family:var(--font-disp); font-weight:600; font-size:22px; margin:0 0 10px}
+.info-card .big{font-family:var(--font-disp); font-weight:600; font-size:27px; color:var(--orange)}
+.info-list{list-style:none; margin:6px 0 0; padding:0; display:grid; gap:0 22px; grid-template-columns:1fr}
+@media(min-width:640px){.info-list{grid-template-columns:1fr 1fr}}
+.info-list li{display:flex; gap:9px; align-items:flex-start; font-size:13px; padding:6px 0; border-bottom:1px dotted var(--line)}
+.hood-grid{display:grid; gap:15px; grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.hood-card{background:var(--card); border:1px solid var(--line-strong); border-radius:10px; padding:20px}
+.hood-card h3{margin:0 0 8px; font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:var(--orange)}
+.hood-card p{margin:0; font-size:13.5px}
+.hood-card ul{list-style:none; margin:6px 0 0; padding:0}
+.hood-card ul li{display:flex; gap:9px; font-size:13.5px; padding:5px 0; border-bottom:1px dotted var(--line)}
+
+.m-grid{display:grid; gap:16px; grid-template-columns:1fr}
+@media(min-width:900px){.m-grid{grid-template-columns:repeat(3,1fr)}}
+.m-card{background:var(--card); border:1px solid var(--line-strong); border-radius:10px; padding:22px; display:flex; flex-direction:column}
+.m-card.std{border:1.5px solid var(--ink); background:#FFFEF8; box-shadow:var(--shadow)}
+.m-tag{font-size:10px; letter-spacing:.22em; text-transform:uppercase; font-weight:700; color:var(--ink-2)}
+.m-card h3{font-family:var(--font-disp); font-weight:600; font-size:23px; margin:4px 0 6px}
+.m-price{font-family:var(--font-disp); font-weight:600; font-size:28px; color:var(--orange)}
+.m-price span{font-family:var(--font-body); font-size:13px; font-weight:400; color:var(--ink-2)}
+.m-list{list-style:none; margin:14px 0 0; padding:0; flex:1}
+.m-list li{display:flex; gap:9px; align-items:flex-start; font-size:13.5px; padding:5.5px 0; border-bottom:1px dotted var(--line)}
+.m-note{font-family:var(--font-disp); font-style:italic; font-size:17px; color:var(--orange); margin:12px 0 0}
+
+/* ============ CTA (dark plate) + FOOTER ============ */
+.cta{position:relative; background:var(--dark); color:var(--chalk); border:1px solid var(--dark); border-radius:10px; padding:clamp(26px,4.5vw,50px); display:flex; flex-wrap:wrap; gap:24px 40px; align-items:center; justify-content:space-between; box-shadow:var(--shadow)}
+.cta h2{font-family:var(--font-disp); font-weight:600; font-size:clamp(27px,3.6vw,40px); margin:0 0 6px}
+.cta p{margin:0; color:var(--chalk-2); max-width:44ch}
+.cta-actions{display:flex; gap:12px; flex-wrap:wrap}
+.btn{display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:12px 24px; font-weight:700; font-size:14.5px; letter-spacing:.04em; text-decoration:none; border-radius:6px; border:1px solid transparent; transition:transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease}
+.btn-ink{background:var(--orange-hi); color:#181109; border-color:var(--orange-hi)}
+.btn-ink:hover{transform:translateY(-1px)}
+.btn-ghost{background:transparent; color:var(--chalk); border-color:var(--dark-line)}
+.btn-ghost:hover{border-color:var(--orange-dark); color:var(--orange-dark)}
+.foot{border-top:1px solid var(--line); margin-top:clamp(40px,6vw,70px); padding:24px 0 42px}
+.foot-in{display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:space-between; font-size:12px; color:var(--ink-2)}
+.foot-in .it{font-size:13px}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none!important; animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ======= HEADER (replace brand name below) ======= -->
+<header class="head">
+  <div class="wrap head-in">
+    <div class="brand"><b><span class="int">∫</span>Your Studio</b><small>Web Development · Agency Partner Pricing</small></div>
+    <nav class="nav" aria-label="Page">
+      <a href="#services">01 · Services</a>
+      <a href="#addons">02 · Add-ons</a>
+      <a href="#care">03 · Maintenance</a>
+      <a href="#quote" class="mini">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ======= HERO + RATE CARD (top right) ======= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Agency Partner Pricing</p>
+      <h1>Websites, <span class="u">thoughtfully</span> built.</h1>
+      <p class="hero-sub">Transparent partner pricing for agencies, freelancers and recurring white-label projects.</p>
+      <p class="hero-fine"><b>∫</b>&nbsp; Final pricing depends on scope, functionality, integrations and project requirements.</p>
+    </div>
+
+    <aside class="ratecard-wrap" aria-label="Rate card">
+      <p class="rc-caption">↳ pick your build</p>
+      <div class="ratecard">
+        <div class="rc-head"><span class="rc-title">Rate Card</span><span class="rc-ed">v.MMXXVI · partner ed.</span></div>
+        <div id="rcRows"><!-- rendered by JS --></div>
+        <div class="rc-foot"><span>₹ INR · partner pricing</span><span>tap a row for details</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ======= SERVICES: TABS + DETAIL ======= -->
+<section class="sec" id="services" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">§ 01 / services</span>
+      <h2>The catalogue, unfolded.</h2>
+      <p class="sec-sub">Pick a build above or on the tabs — the full specification opens below.</p>
+    </div>
+
+    <div id="railSentinel" aria-hidden="true"></div>
+    <div class="rail-stick" id="railStick">
+      <p class="swipe-hint" aria-hidden="true">↳ swipe the tabs</p>
+      <div class="rail" role="tablist" aria-label="Website type" id="rail"><!-- rendered by JS --></div>
+    </div>
+    <div class="panel" id="panel" role="tabpanel" aria-live="polite"><!-- rendered by JS --></div>
+  </div>
+</section>
+
+<div aria-hidden="true" class="wrap"><div class="sep"><span>§</span></div></div>
+
+<!-- ======= BACKEND / DATABASE ======= -->
+<section class="sec" id="backend">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">§ 02 / databases &amp; backend</span>
+      <h2>Under the hood.</h2>
+      <p class="sec-sub">Database technology is chosen to suit the project's requirements — not sold as an upsell.</p>
+    </div>
+    <div class="hood-grid">
+      <div class="hood-card">
+        <h3>Included in ₹15,000+ projects</h3>
+        <ul>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Simple forms + database</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>CRUD operations</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Authentication</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Admin dashboard</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Search &amp; filtering</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Dynamic data · SQL / MongoDB</li>
+        </ul>
+      </div>
+      <div class="hood-card">
+        <h3>MongoDB</h3>
+        <p>MongoDB is included at <b>no additional charge</b> for projects ₹15,000 and above. SQL or MongoDB — whichever fits the build.</p>
+      </div>
+      <div class="hood-card">
+        <h3>User roles &amp; file upload</h3>
+        <p>Available for <b>₹30,000+ projects</b>, added according to project requirements.</p>
+        <p style="margin-top:10px"><span class="stamp" style="transform:rotate(-1.5deg)">Add-on ₹2,000–₹5,000</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ADD-ONS ======= -->
+<section class="sec" id="addons" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">§ 03 / add-ons &amp; integrations</span>
+      <h2>Little extras.</h2>
+      <p class="sec-sub">Add what the build needs. Skip what it doesn't.</p>
+    </div>
+    <div class="add-grid">
+      <div class="add-card"><span class="add-mark" aria-hidden="true">pg.</span>
+        <h3>Additional pages</h3>
+        <div class="ledger"><span>Pages 6–10</span><i class="leader"></i><b>₹700 / page</b></div>
+        <div class="ledger"><span>Pages 11+</span><i class="leader"></i><b>₹500 / page</b></div>
+        <p class="add-desc">Each package already includes the pages in its scope.</p>
+      </div>
+      <div class="add-card"><span class="add-mark" aria-hidden="true">fig.</span>
+        <h3>Figma design</h3>
+        <div class="add-price">₹2,000–₹5,000</div>
+        <p class="add-desc">Complete UI screens/designs prepared in Figma before development.</p>
+      </div>
+      <div class="add-card"><span class="add-mark" aria-hidden="true">₹</span>
+        <h3>Razorpay</h3>
+        <div class="add-price">₹2,000</div>
+        <p class="add-desc">Payment gateway integration.</p>
+      </div>
+      <div class="add-card"><span class="add-mark" aria-hidden="true">₹</span>
+        <h3>PayU</h3>
+        <div class="add-price">₹2,000</div>
+        <p class="add-desc">Payment gateway integration.</p>
+      </div>
+      <div class="add-card"><span class="add-mark" aria-hidden="true">api</span>
+        <h3>Third-party API</h3>
+        <div class="add-price">₹2,000–₹5,000</div>
+        <p class="add-desc">Wired in as the project requires.</p>
+      </div>
+      <div class="add-card"><span class="add-mark" aria-hidden="true">+ roles</span>
+        <h3>User roles &amp; file upload</h3>
+        <div class="add-price">₹2,000–₹5,000</div>
+        <p class="add-desc">For applicable ₹30,000+ projects.</p>
+      </div>
+    </div>
+
+    <div class="strip">
+      <h3>Always included — no extra line items for the basics</h3>
+      <ul class="strip-list">
+        <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>WhatsApp <small>included</small></li>
+        <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Google Maps <small>included</small></li>
+        <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Email integration <small>included</small></li>
+        <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Complex animations <small>included</small></li>
+        <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Responsive design <small>included</small></li>
+        <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>InDesign / template-based designs <small>included</small></li>
+        <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Shipping API — e-commerce <small>included</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======= DESIGN ======= -->
+<section class="sec" id="design" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">§ 04 / ui · ux</span>
+      <h2>Design, your way.</h2>
+      <p class="sec-sub">Every build ships designed. Choose how it gets there.</p>
+    </div>
+    <div class="two-grid">
+      <div class="info-card">
+        <h3>Included across projects</h3>
+        <ul class="info-list">
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>InDesign / template-based designs</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Responsive design</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Mobile optimization</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Tablet optimization</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Desktop optimization</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Complex animations</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Interactive UI elements</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Modern typography</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Image optimization</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Custom sections &amp; layouts</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Figma design</h3>
+        <div class="big">₹2,000–₹5,000 <small style="font-family:var(--font-body);font-size:13px;color:var(--ink-2);font-weight:400">extra</small></div>
+        <p style="font-size:14px;color:var(--ink-2);margin:10px 0 0;max-width:42ch">Applicable when complete UI screens/designs need to be prepared in Figma before development.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= MAINTENANCE ======= -->
+<section class="sec" id="care" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">§ 05 / maintenance &amp; support</span>
+      <h2>After launch.</h2>
+      <p class="sec-sub">Because a website doesn't stop existing when it goes live.</p>
+    </div>
+    <div class="m-grid">
+      <div class="m-card">
+        <span class="m-tag">Basic</span><h3>Basic Maintenance</h3>
+        <div class="m-price">₹2,000 <span>/ month</span></div>
+        <ul class="m-list">
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Minor content changes</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Text updates</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Image replacements</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Bug fixes</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Basic website monitoring</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Dependency updates</li>
+        </ul>
+      </div>
+      <div class="m-card std">
+        <span class="m-tag">Standard</span><h3>Standard Maintenance</h3>
+        <div class="m-price">₹4,000 <span>/ month</span></div>
+        <ul class="m-list">
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Everything in Basic, plus:</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Small feature changes</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Database monitoring</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Website backups</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Performance monitoring</li>
+        </ul>
+        <p class="m-note">↳ the sweet spot</p>
+      </div>
+      <div class="m-card">
+        <span class="m-tag">For agencies</span><h3>Development Retainer</h3>
+        <div class="m-price">₹8,000–₹15,000 <span>/ month</span></div>
+        <ul class="m-list">
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Ongoing development</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Feature additions</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Website modifications</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Bug fixing</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>UI changes</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Backend changes</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Database updates</li>
+          <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Priority development support</li>
+        </ul>
+        <p class="m-note">↳ continuous support for agencies</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CTA (replace email + WhatsApp number below) ======= -->
+<section class="sec" id="quote" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Know what you need?</h2>
+        <p>Send the scope. We'll figure out the build.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-ink" href="mailto:hello@yourstudio.com?subject=Project%20enquiry">Get a Quote</a>
+        <a class="btn btn-ghost" href="https://wa.me/919999999999" target="_blank" rel="noopener">Talk About a Project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span><b style="font-family:var(--font-disp)">∫ Your Studio</b> · Web Development · Agency Partner Pricing</span>
+    <span>Prices in INR · Final pricing based on functional scope &amp; project architecture</span>
+    <span class="it">Volume I · MMXXVI · partner edition — typeset in Space Grotesk &amp; Newsreader</span>
+  </div>
+</footer>
+
+<script>
+/* ================= DATA — single source of truth (from rate card) ================= */
+const T = '<svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.4 C3 7.9 4 9 4.6 9.5 C6.3 6.5 8.5 4 10.5 2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+
+const DATA = [
+{
+  id:"landing", no:"01", tab:"Landing", tabPrice:"₹4k–5k", rcName:"Landing Page",
+  name:"Landing Page", price:"₹4,000–₹5,000",
+  blurb:"Focused pages for campaigns, products, services & lead generation.",
+  goodFor:["Business landing pages","Product landing pages","Service landing pages","Campaign & advertising landing pages","Portfolio landing pages","Personal/professional profiles","Event & promotional pages","Lead-generation pages"],
+  included:["Modern responsive design","Desktop, tablet & mobile optimization","Hero section","About / introduction section","Services / features","Testimonials","CTA sections","Contact section","WhatsApp integration","Google Maps","Email integration","Contact / enquiry form","Basic SEO setup","Social media integration","Favicon & metadata","Performance optimization","Deployment","Complex animations","InDesign/template-based designs"],
+  db:null, pay:false, note:null
+},
+{
+  id:"static", no:"02", tab:"Static", tabPrice:"₹6k–8k", rcName:"Static Business",
+  name:"Static Business Website", price:"₹6,000–₹8,000",
+  blurb:"A neat, professional presence for companies, studios & local businesses.",
+  goodFor:["Company websites","Corporate websites","Agency websites","Service businesses","Consultancy websites","Professional portfolios","NGO websites","Restaurant & hospitality websites","School/institute websites","Local business websites"],
+  included:[{t:"Up to 5 pages", n:"Home · About · Services · Portfolio / Gallery · Contact"},"Responsive custom website","WhatsApp integration","Google Maps","Email integration","Contact/enquiry forms","SQL-based basic data handling","Basic SEO","Social media integration","Favicon & metadata","Performance optimization","Complex animations","InDesign/template-based designs","Deployment"],
+  db:null, pay:false, note:null,
+  extra:'<a class="scribble" href="#addons">↳ need more pages? see little extras</a>'
+},
+{
+  id:"cms", no:"03", tab:"CMS", tabPrice:"₹12k", rcName:"Dynamic CMS",
+  name:"Dynamic Website with CMS", price:"₹12,000",
+  blurb:"Content-heavy sites you can update yourself — blogs, news & magazines.",
+  goodFor:["Blog websites","News & magazine websites","Content-heavy business websites","Educational websites","Magazine/publication websites","Portfolio websites","Service websites with regularly changing content","Company websites with content management"],
+  included:["Responsive custom website","CMS","Content management","Blog management","Page/content management","Image management","SQL database","Simple forms + database","Basic CRUD functionality","Admin content management","Search & filtering","Authentication","WhatsApp integration","Google Maps","Email integration","Basic SEO","Social media integration","Complex animations","InDesign/template-based designs","Performance optimization","Deployment"],
+  db:"SQL database.", pay:false, note:null
+},
+{
+  id:"database", no:"04", tab:"Database", tabPrice:"₹15k–20k", rcName:"Database Website",
+  name:"Database Website", price:"₹15,000–₹20,000",
+  blurb:"Data-driven builds: portals, listings, bookings & management systems.",
+  goodFor:["Appointment booking systems","Property listing websites","Job portals","Student management systems","Directory websites","Inventory websites","Booking platforms","Service marketplaces","Customer management systems","Membership websites","Enquiry management systems"],
+  included:["Fully responsive website","SQL or MongoDB database","Simple forms + database","CRUD operations","Authentication","Admin dashboard","Search & filtering","Data management","User registration/login","Dynamic content","WhatsApp integration","Google Maps","Email integration","Basic SEO","Complex animations","InDesign/template-based designs","Performance optimization","Deployment"],
+  db:"SQL or MongoDB — MongoDB is included at no additional charge for projects ₹15,000+.", pay:false, note:null
+},
+{
+  id:"webapp", no:"05", tab:"Web App", tabPrice:"₹10k–35k", rcName:"Advanced Web App",
+  name:"Advanced Web Application", price:"₹10,000–₹35,000", stamp:"Application",
+  blurb:"Internal tools, dashboards & portals — software, not just pages.",
+  goodFor:["CRM-style applications","Booking management systems","Employee portals","Student portals","Inventory systems","Reporting dashboards","Customer dashboards","Business management systems","Learning management systems","Internal company tools","Data management applications"],
+  included:["Custom responsive UI","Dynamic frontend","Backend development","SQL or MongoDB","Authentication","CRUD operations","Admin dashboard","Search & filtering","Dynamic data management","User accounts","Dashboard interfaces","Forms & submissions","WhatsApp integration","Google Maps","Email integration","Complex animations","InDesign/template-based designs","Performance optimization","Deployment"],
+  db:"SQL or MongoDB — MongoDB is included at no additional charge for projects ₹15,000+.", pay:false, note:null
+},
+{
+  id:"ecom", no:"06", tab:"E-com", tabPrice:"₹10k–20k", rcName:"E-commerce",
+  name:"E-commerce Website", price:"₹10,000–₹20,000",
+  blurb:"Full online stores, from catalogue to checkout.",
+  goodFor:["D2C stores","Fashion stores","Electronics stores","Grocery stores","Food & bakery stores","Beauty & cosmetics stores","Furniture stores","Jewellery stores","Digital product stores","Multi-category online stores"],
+  included:["Responsive storefront","Product catalogue","Product detail pages","Categories","Product search","Product filtering","Shopping cart","Checkout","Customer information","Order management","Inventory management","Product management","Admin dashboard","Authentication","SQL/MongoDB database depending on project","Shipping API integration","WhatsApp integration","Google Maps","Email notifications","Complex animations","InDesign/template-based designs","Basic SEO","Performance optimization","Deployment"],
+  db:"SQL / MongoDB database, depending on the project.", pay:true, note:null
+},
+{
+  id:"saas", no:"07", tab:"SaaS", tabPrice:"₹75k+", rcName:"Custom SaaS / Portal",
+  name:"Custom SaaS / Portal", price:"₹75,000+", stamp:"Custom Build", tagline:"Built around the workflow.",
+  blurb:"Multi-user platforms & custom business software, shaped around how you actually work.",
+  goodFor:["SaaS platforms","Multi-user business platforms","Customer portals","Vendor portals","Multi-vendor platforms","Enterprise dashboards","Advanced CRM platforms","ERP-style systems","Learning platforms","Subscription platforms","Marketplace platforms","Custom business software"],
+  included:["Custom UI/UX","Responsive web application","Frontend development","Backend development","SQL / MongoDB architecture","Authentication","User management","Admin dashboard","CRUD operations","Search & filtering","Dynamic dashboards","Data management","User accounts","Custom workflows","API integrations","File management","Role-based functionality","Email integration","WhatsApp integration","Google Maps where required","Complex animations","Performance optimization","Deployment"],
+  db:"SQL / MongoDB architecture — MongoDB included for projects ₹15,000+.", pay:false,
+  note:"Final pricing is based on the complete functional scope and project architecture."
+}];
+
+/* ================= RENDER ================= */
+const rail = document.getElementById('rail');
+const panel = document.getElementById('panel');
+const rcRows = document.getElementById('rcRows');
+const railStick = document.getElementById('railStick');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let active = DATA[0].id;
+
+/* rate card table (hero, top right) */
+rcRows.innerHTML = DATA.map((c,i)=>`
+  <button class="rc-row${i===0?' on':''}" data-rc="${c.id}" aria-label="View details: ${c.name}">
+    <span class="rc-no">${c.no}</span>
+    <span class="rc-name">${c.rcName}</span>
+    <span class="rc-price">${c.price}</span>
+  </button>`).join('');
+
+/* tabs */
+rail.innerHTML = DATA.map((c,i)=>`
+  <button class="tab" role="tab" id="tab-${c.id}" data-id="${c.id}"
+    aria-selected="${i===0}" aria-controls="panel" tabindex="${i===0?0:-1}">
+    <span class="t-name">${c.tab}</span><span class="t-price">${c.tabPrice}</span>
+  </button>`).join('');
+
+function featItem(f){
+  return `<li>${T}<span>${typeof f==='string' ? f : `${f.t}${f.n?`<span class="n">${f.n}</span>`:''}`}</span></li>`;
+}
+function render(){
+  const c = DATA.find(d=>d.id===active);
+  const idx = String(DATA.indexOf(c)+1).padStart(2,'0');
+  panel.dataset.kind = c.id;
+  panel.innerHTML = `
+  <div class="p-grid">
+    <div class="p-left">
+      <div class="p-top"><span class="p-num">cat. no. ${c.no}</span><span class="p-index">${idx} / 07</span></div>
+      ${c.stamp?`<div class="p-stamprow"><span class="stamp">${c.stamp}</span></div>`:''}
+      <h3 class="p-name" id="panelTitle">${c.name}</h3>
+      <p class="p-price">${c.price}<small>partner price</small></p>
+      ${c.tagline?`<p class="p-tagline">${c.tagline}</p>`:''}
+      <p class="p-blurb">${c.blurb}</p>
+      <p class="p-label">Good for</p>
+      <ul class="chips">${c.goodFor.map(g=>`<li>${g}</li>`).join('')}</ul>
+      ${c.db?`<div class="callout"><span class="co-label">Database</span><p>${c.db}</p></div>`:''}
+      ${c.pay?`<div class="callout"><span class="co-label">Payment gateways</span>
+        <div class="ledger"><span>Razorpay</span><i class="leader"></i><b>₹2,000</b></div>
+        <div class="ledger"><span>PayU</span><i class="leader"></i><b>₹2,000</b></div></div>`:''}
+      ${c.note?`<div class="callout"><span class="co-label">Note</span><p>${c.note}</p></div>`:''}
+      ${c.extra||''}
+    </div>
+    <div class="p-right">
+      <h4 class="p-side-title">What you get</h4>
+      <div class="rule-or" aria-hidden="true"></div>
+      <ul class="feat">${c.included.map(featItem).join('')}</ul>
+    </div>
+  </div>`;
+  panel.setAttribute('aria-labelledby','panelTitle');
+}
+render();
+
+function markRows(){
+  rcRows.querySelectorAll('.rc-row').forEach(r=>r.classList.toggle('on', r.dataset.rc===active));
+}
+function select(id, scroll=false){
+  active = id;
+  rail.querySelectorAll('.tab').forEach(t=>{
+    const on = t.dataset.id===id;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+  });
+  markRows();
+  const btn = rail.querySelector(`[data-id="${id}"]`);
+  btn.scrollIntoView({inline:'center', block:'nearest', behavior: reduced?'auto':'smooth'});
+  panel.classList.add('switching');
+  setTimeout(()=>{
+    render();
+    panel.classList.remove('switching');
+    if(scroll) panel.scrollIntoView({behavior: reduced?'auto':'smooth', block:'start'});
+  }, reduced ? 0 : 130);
+}
+
+rcRows.addEventListener('click', e=>{
+  const b = e.target.closest('[data-rc]');
+  if(b) select(b.dataset.rc, true);
+});
+rail.addEventListener('click', e=>{
+  const t = e.target.closest('.tab');
+  if(t) select(t.dataset.id);
+});
+rail.addEventListener('keydown', e=>{
+  const tabs = [...rail.querySelectorAll('.tab')];
+  const i = tabs.findIndex(t=>t.dataset.id===active);
+  let n = null;
+  if(e.key==='ArrowRight') n = (i+1)%tabs.length;
+  if(e.key==='ArrowLeft')  n = (i-1+tabs.length)%tabs.length;
+  if(e.key==='Home') n = 0;
+  if(e.key==='End')  n = tabs.length-1;
+  if(n!==null){ e.preventDefault(); select(tabs[n].dataset.id); tabs[n].focus(); }
+});
+
+new IntersectionObserver(([e])=>{
+  railStick.classList.toggle('stuck', !e.isIntersecting);
+}).observe(document.getElementById('railSentinel'));
+</script>
+</body>
+</html>
